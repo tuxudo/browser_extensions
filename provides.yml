@@ -1,4 +1,3 @@
-icon: fa-globe
 client_tabs:
     browser_extensions-tab:
         view: browser_extensions_tab
