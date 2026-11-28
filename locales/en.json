@@ -6,9 +6,12 @@
     "version": "Version",
     "description": "Description",
     "browser": "Browser",
+    "profile": "Profile",
     "date_installed": "Install Date",
     "developer": "Developer",
     "enabled": "Enabled",
     "user": "User",
-    "extension_path": "Extension Path"
+    "extension_path": "Extension Path",
+    "extensions_by_name": "Browser Extensions",
+    "extensions_by_developer": "Extensions by Developer"
 }

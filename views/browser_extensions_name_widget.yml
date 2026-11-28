@@ -1,0 +1,10 @@
+type: scrollbox
+widget_id: browser_extensions_name-widget
+api_url: /module/browser_extensions/get_scroll_widget/name
+i18n_title: browser_extensions.extensions_by_name
+i18n_tooltip: "Browser extension name distribution. extension name and count."
+icon: fa-globe
+listing_link: /show/listing/browser_extensions/browser_extensions
+search_key: name
+badge: count
+i18n_empty_result: no_clients 
