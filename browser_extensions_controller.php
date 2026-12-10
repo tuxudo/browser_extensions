@@ -50,19 +50,8 @@ class Browser_extensions_controller extends Module_controller
      **/
     public function get_scroll_widget($column)
     {
-        // Sanitize input - fix regex pattern
-        $column = preg_replace("/[^A-Za-z0-9_\-]+/", '', $column);
-        
-        // Whitelist allowed columns to prevent column injection
-        $allowed_columns = [
-            'extension_id', 'name', 'version', 'browser', 'profile', 'date_installed',
-            'description', 'developer', 'enabled', 'user', 'extension_path'
-        ];
-        
-        if (empty($column) || !in_array($column, $allowed_columns)) {
-            jsonView([]);
-            return;
-        }
+        // Remove non-column name characters
+        $column = preg_replace("/[^A-Za-z0-9_\-]/", '', $column);
 
         $query = Browser_extensions_model::selectRaw("COUNT(*) AS count, `$column`")
             ->whereNotNull($column)

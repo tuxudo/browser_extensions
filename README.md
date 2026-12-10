@@ -10,7 +10,7 @@ The module provides configuration options to filter out unwanted browser extensi
 #### Environment Variables Configuration
 
 To customize which extensions are filtered out, add the following variables to your `.env` file.
-Filters are exact match based (`ID` exact match, `Name` case-insensitive exact match):
+Filters are regex based (`ID` regex, `Name` case-insensitive regex):
 
 ```
 # Filter extensions by ID (comma-separated list of extension IDs)
@@ -29,21 +29,6 @@ The module comes pre-configured to ignore common system extensions:
 - Brave built-in extension (`mnojpmjdmbbfmejpflffifhffcmidifd`)
 - Brave CRLSet component (`hfnkpimlhhgieaddgfemjhofmfblmnib`)
 - Various Firefox system add-ons (e.g., `default-theme@mozilla.org`, `screenshots@mozilla.org`)
-
-### Safari Extensions Permissions
-
-Safari extensions may not be available on all systems due to permission restrictions. To enable Safari extension reporting:
-
-1. **Full Disk Access**: Grant Full Disk Access to the MunkiReport Python executable:
-   - Open System Preferences/Settings > Security & Privacy/Privacy > Full Disk Access
-   - Add `/usr/local/munkireport/munkireport-python3` to the list of allowed applications
-
-2. **MDM Configuration**: For managed devices, you can use an MDM solution to grant the necessary permissions:
-   - Create a Privacy Preferences Policy Control (PPPC) profile
-   - Allow Full Disk Access for `/usr/local/munkireport/munkireport-python3`
-   - Deploy the profile to your managed devices
-
-These permissions are required because Safari extensions are stored in protected locations that require special access privileges to read.
 
 ### Features
 

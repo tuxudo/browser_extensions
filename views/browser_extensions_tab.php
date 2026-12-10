@@ -1,5 +1,5 @@
 <div id="browser_extensions-tab"></div>
-<h2><span data-i18n="browser_extensions.browser_extensions"></span></h2>
+<h2 data-i18n="browser_extensions.browser_extensions"></h2>
 
 <div id="browser_extensions-msg" data-i18n="listing.loading" class="col-lg-12 text-center"></div>
 

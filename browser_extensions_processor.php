@@ -25,18 +25,13 @@ class Browser_extensions_processor extends Processor
         // Delete previous set
         Browser_extensions_model::where('serial_number', $this->serial_number)->delete();
 
-        // Build list of extension IDs to ignore (exact match)
+        // Build list of extension IDs to ignore
         $extension_id_ignorelist = is_array(conf('browser_extension_id_ignorelist')) ? conf('browser_extension_id_ignorelist') : array();
-        $extension_id_ignorelist = array_values(array_filter($extension_id_ignorelist, function ($item) {
-            return is_string($item) && $item !== '';
-        }));
+        $regex_id = '/^'.implode('|', $extension_id_ignorelist).'$/';
 
-        // Build list of extension names to ignore (case-insensitive exact match)
+        // Build list of extension names to ignore
         $extension_name_ignorelist = is_array(conf('browser_extension_name_ignorelist')) ? conf('browser_extension_name_ignorelist') : array();
-        $extension_name_ignorelist = array_values(array_filter($extension_name_ignorelist, function ($item) {
-            return is_string($item) && $item !== '';
-        }));
-        $extension_name_ignoremap = array_flip(array_map('strtolower', $extension_name_ignorelist));
+        $regex_name = '/^'.implode('|', $extension_name_ignorelist).'$/i';
 
 		$parser = new CFPropertyList();
         $parser->parse($plist, CFPropertyList::FORMAT_XML);
@@ -48,13 +43,13 @@ class Browser_extensions_processor extends Processor
         $save_list = [];
         foreach ($parser->toArray() as $extension) {
 
-            $extension_id = isset($extension['extension_id']) ? $extension['extension_id'] : '';
-            if ($extension_id !== '' && in_array($extension_id, $extension_id_ignorelist, true)) {
+            // Check if we should skip this extension based on extension ID
+            if (isset($extension['extension_id']) && preg_match($regex_id, $extension['extension_id'])) {
                 continue;
-            }     
+            }
 
-            $extension_name = isset($extension['name']) ? $extension['name'] : '';
-            if ($extension_name !== '' && isset($extension_name_ignoremap[strtolower($extension_name)])) {
+            // Check if we should skip this extension based on extension name
+            if (isset($extension['name']) && preg_match($regex_name, $extension['name'])) {
                 continue;
             }
 

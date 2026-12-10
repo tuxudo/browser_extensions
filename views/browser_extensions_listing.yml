@@ -1,4 +1,4 @@
-i18n_title: browser_extensions.browser_extensions
+i18n_title: browser_extensions.reporttitle
 not_null_column: browser
 table:
   - column: machine.computer_name

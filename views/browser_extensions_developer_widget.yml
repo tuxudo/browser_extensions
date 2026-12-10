@@ -2,7 +2,7 @@ type: scrollbox
 widget_id: browser_extensions_developer-widget
 api_url: /module/browser_extensions/get_scroll_widget/developer
 i18n_title: browser_extensions.extensions_by_developer
-i18n_tooltip: "Browser extension developer distribution. developer name and count."
+i18n_tooltip: browser_extensions.tooltip_developer
 icon: fa-code
 listing_link: /show/listing/browser_extensions/browser_extensions
 search_key: developer

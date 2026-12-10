@@ -8,7 +8,7 @@ return [
 |===============================================
 |
 | List of extension IDs to be ignored when processing browser extensions
-| The list is processed using exact matches
+| The list is processed using regex
 |
 */
 'browser_extension_id_ignorelist' => env('BROWSER_EXTENSION_ID_IGNORELIST', [
@@ -50,7 +50,7 @@ return [
 |===============================================
 |
 | List of extension names to be ignored when processing browser extensions
-| The list is processed using case-insensitive exact matches.
+| The list is processed using regex
 |
 */
 
