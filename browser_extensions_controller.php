@@ -50,9 +50,6 @@ class Browser_extensions_controller extends Module_controller
      **/
     public function get_scroll_widget($column)
     {
-        // Remove non-column name characters
-        $column = preg_replace("/[^A-Za-z0-9_\-]/", '', $column);
-
         $query = Browser_extensions_model::selectRaw("COUNT(*) AS count, `$column`")
             ->whereNotNull($column)
             ->where($column, '<>', '')
