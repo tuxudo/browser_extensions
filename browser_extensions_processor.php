@@ -31,7 +31,7 @@ class Browser_extensions_processor extends Processor
 
         // Build list of extension names to ignore
         $extension_name_ignorelist = is_array(conf('browser_extension_name_ignorelist')) ? conf('browser_extension_name_ignorelist') : array();
-        $regex_name = '/^'.implode('|', $extension_name_ignorelist).'$/';
+        $regex_name = '/^'.implode('|', $extension_name_ignorelist).'$/i';
 
 		$parser = new CFPropertyList();
         $parser->parse($plist, CFPropertyList::FORMAT_XML);
@@ -44,12 +44,12 @@ class Browser_extensions_processor extends Processor
         foreach ($parser->toArray() as $extension) {
 
             // Check if we should skip this extension based on extension ID
-            if (preg_match($regex_id, $extension['extension_id'])) {
+            if (isset($extension['extension_id']) && preg_match($regex_id, $extension['extension_id'])) {
                 continue;
-            }     
+            }
 
             // Check if we should skip this extension based on extension name
-            if (preg_match($regex_name, $extension['name'])) {
+            if (isset($extension['name']) && preg_match($regex_name, $extension['name'])) {
                 continue;
             }
 
