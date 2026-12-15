@@ -33,11 +33,32 @@ class Browser_extensions_controller extends Module_controller
     public function get_data($serial_number)
     {
         jsonView(
-            Browser_extensions_model::selectRaw('name, version, extension_id, user, browser, date_installed, developer, enabled, extension_path, description')
+            Browser_extensions_model::selectRaw('name, version, extension_id, user, browser, profile, date_installed, developer, enabled, description, extension_path')
                 ->where('browser_extensions.serial_number', $serial_number)
+                ->orderBy('name', 'asc')
                 ->filter()
                 ->get()
                 ->toArray()
         );
-   }
+    }
+    
+    /**
+     * Get data for scroll widget
+     *
+     * @return void
+     * @author tuxudo
+     **/
+    public function get_scroll_widget($column)
+    {
+        $query = Browser_extensions_model::selectRaw("COUNT(*) AS count, `$column`")
+            ->whereNotNull($column)
+            ->where($column, '<>', '')
+            ->groupBy($column)
+            ->orderBy('count', 'desc')
+            ->filter()
+            ->get()
+            ->toArray();
+
+        jsonView($query);
+    }
 } // End class Browser_extensions_controller

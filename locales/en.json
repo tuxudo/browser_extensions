@@ -6,9 +6,14 @@
     "version": "Version",
     "description": "Description",
     "browser": "Browser",
+    "profile": "Profile",
     "date_installed": "Install Date",
     "developer": "Developer",
     "enabled": "Enabled",
     "user": "User",
-    "extension_path": "Extension Path"
+    "extension_path": "Extension Path",
+    "extensions_by_name": "Browser Extensions",
+    "extensions_by_developer": "Extensions by Developer",
+    "tooltip_developer": "Extension counts by developer name.",
+    "tooltip_name": "Extension counts by extension name."
 }
